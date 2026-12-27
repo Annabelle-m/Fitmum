@@ -7,6 +7,7 @@ import { cur, initSeance, nextSession, ok } from './seance.js';
 import { drawMeals, initRepas } from './repas.js';
 import { initCoach } from './coach.js';
 import { drawSuivi, fillFields, initSuivi } from './suivi.js';
+import { initCompte } from './compte.js';
 
 /* ---------- Accueil ---------- */
 let heroEx = '',
@@ -168,4 +169,5 @@ initSuivi();
 fillFields();
 go('jour');
 draw();
+initCompte(fillFields, () => $('accH').scrollIntoView());
 requestAnimationFrame(tick);
