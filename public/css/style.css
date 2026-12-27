@@ -580,3 +580,36 @@ nav [aria-current='page'] {
 #play .go {
   background: var(--rasp);
 }
+
+/* Compte et page de confidentialité */
+a {
+  color: var(--link);
+}
+#authForm {
+  padding: 20px 18px 14px;
+}
+.ok {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 500;
+}
+.ok input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  accent-color: var(--rasp);
+}
+.texte {
+  overflow-y: auto;
+  padding-block: max(22px, env(safe-area-inset-top, 0px)) 48px;
+  padding-inline: max(16px, calc(50% - 340px));
+}
+.texte p,
+.texte ul {
+  margin-top: 10px;
+}
+.texte ul {
+  padding-left: 20px;
+}

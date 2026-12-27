@@ -15,6 +15,7 @@
     />
     <link rel="icon" href="icone.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
+    <script defer src="vendor/supabase.js"></script>
     <script type="module" src="js/app.js"></script>
   </head>
   <body>
@@ -150,7 +151,10 @@
       </section>
 
       <section id="t-suivi" class="top" hidden>
-        <h1>Suivi</h1>
+        <div class="row" style="justify-content: space-between">
+          <h1>Suivi</h1>
+          <button id="accTop">Se connecter</button>
+        </div>
         <div class="nums" id="nums"></div>
         <h2>Mon poids</h2>
         <p id="mile"></p>
@@ -185,9 +189,24 @@
         <div class="row" style="margin-top: 14px">
           <button class="go" id="saveSet">Enregistrer</button><span id="setMsg" class="sub" role="status"></span>
         </div>
-        <p class="note" style="margin-top: 24px">
-          Tes données restent dans ce navigateur. Seules les demandes à l'IA (repas et coach) sont envoyées à Groq, avec
-          les infos utiles à la réponse.
+        <h2 id="accH">Mon compte</h2>
+        <p id="accInfo" role="status"></p>
+        <div id="accOut">
+          <div class="row" style="margin-top: 12px">
+            <button class="go" id="accLogin">Se connecter</button><button id="accSignup">Créer un compte</button>
+          </div>
+        </div>
+        <div id="accIn" hidden>
+          <p class="sub" style="margin-top: 6px">Connectée avec <b id="accMail"></b></p>
+          <div class="row" style="margin-top: 12px">
+            <button class="dark" id="logout">Se déconnecter</button
+            ><button class="txt" id="accDel">Supprimer mon compte</button>
+          </div>
+        </div>
+        <p id="accMsg" class="sub" role="status" style="margin-top: 8px"></p>
+        <p class="note">
+          Les demandes à l'IA (repas et coach) sont envoyées à Groq, avec les infos utiles à la réponse.
+          <a href="confidentialite.html">Confidentialité et données</a>
         </p>
       </section>
     </main>
@@ -224,6 +243,36 @@
     <dialog id="dlg" aria-label="Détail">
       <div id="dFig" class="stage" aria-hidden="true"></div>
       <div id="dlgIn"></div>
+    </dialog>
+    <dialog id="auth" aria-labelledby="authTitle">
+      <form id="authForm">
+        <h2 id="authTitle" style="margin: 0"></h2>
+        <p id="authHelp" class="sub">
+          Le compte sert à retrouver ton suivi sur tous tes appareils. L'appli marche aussi sans.
+        </p>
+        <label for="mail">E-mail</label>
+        <input id="mail" type="email" autocomplete="username" maxlength="254" required />
+        <label for="pass">Mot de passe</label>
+        <input id="pass" type="password" maxlength="72" required />
+        <div id="authConsent">
+          <p class="sub" style="margin-top: 5px">8 caractères au moins.</p>
+          <label class="ok"><input type="checkbox" id="okAge" />J'ai 18 ans ou plus.</label>
+          <label class="ok"
+            ><input type="checkbox" id="okData" /><span
+              >J'accepte que Fitmum enregistre mes données de santé (poids, taille, objectif, zones à ménager,
+              allergies) pour afficher mon suivi.
+              <a href="confidentialite.html" target="_blank">En savoir plus</a></span
+            ></label
+          >
+        </div>
+        <p class="sub" style="margin-top: 12px">Ce que tu as noté dans ce navigateur sera ajouté à ton compte.</p>
+        <p id="authMsg" role="alert" style="margin-top: 10px; font-weight: 600"></p>
+        <button class="go" id="authGo" style="width: 100%; margin-top: 12px"></button>
+        <div class="row" style="justify-content: space-between; margin-top: 6px">
+          <button type="button" class="txt" id="authSwitch"></button
+          ><button type="button" class="txt" id="authX">Fermer</button>
+        </div>
+      </form>
     </dialog>
   </body>
 </html>

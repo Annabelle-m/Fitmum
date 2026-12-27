@@ -12,6 +12,10 @@ const TYPES = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
 };
+// Mêmes en-têtes de sécurité qu'en ligne.
+const config = JSON.parse(await readFile(join(root, '..', 'vercel.json'), 'utf8'));
+const security = Object.fromEntries(config.headers[0].headers.map((h) => [h.key, h.value]));
+
 const routes = {
   '/api/repas': (await import('../api/repas.js')).POST,
   '/api/coach': (await import('../api/coach.js')).POST,
@@ -34,7 +38,7 @@ createServer(async (req, res) => {
   try {
     const file = join(root, normalize(pathname === '/' ? '/index.html' : pathname));
     const data = await readFile(file);
-    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' });
+    res.writeHead(200, { ...security, 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' });
     res.end(data);
   } catch {
     res.writeHead(404).end('Introuvable');
