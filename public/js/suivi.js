@@ -109,9 +109,14 @@ export function drawSuivi() {
   );
 }
 
-export function fillFields() {
+// Une saisie en cours n'est pas remplacée, sauf si on change de compte.
+export function fillFields(accountChanged = false) {
   const S = settings();
-  for (const i of ['pers', 'tps', 'avoid', 'w0', 'cm', 'loss']) $(i).value = S[i] ?? '';
+  for (const i of ['pers', 'tps', 'avoid', 'w0', 'cm', 'loss']) {
+    if (accountChanged) delete $(i).dataset.dirty;
+    if ($(i).dataset.dirty) continue;
+    $(i).value = S[i] ?? '';
+  }
 }
 
 /* ---------- Actions ---------- */
@@ -141,11 +146,13 @@ function saveProfile() {
     }
     out[id] = v || null;
   }
+  for (const id of Object.keys(limits)) delete $(id).dataset.dirty;
   saveSettings({ ...out, ok: true });
   $('setMsg').textContent = 'Profil enregistré.';
 }
 
 export function initSuivi() {
+  for (const id of ['w0', 'cm', 'loss']) $(id).oninput = () => ($(id).dataset.dirty = '1');
   $('kgAdd').onclick = addWeight;
   $('saveSet').onclick = saveProfile;
   $('hist').onclick = (e) => e.target.dataset.del && put(e.target.dataset.del, null);

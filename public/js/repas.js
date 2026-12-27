@@ -125,7 +125,13 @@ const setList = (l) => put('courses', { t: 'shop', l });
 const addToList = (names) => setList([...(D.courses?.l || []), ...names.map((n) => ({ n, c: false }))]);
 
 export function initRepas() {
-  for (const i of ['pers', 'tps', 'avoid']) $(i).onchange = () => saveSettings({ [i]: $(i).value });
+  for (const i of ['pers', 'tps', 'avoid']) {
+    $(i).oninput = () => ($(i).dataset.dirty = '1');
+    $(i).onchange = () => {
+      delete $(i).dataset.dirty;
+      saveSettings({ [i]: $(i).value });
+    };
+  }
   $('ai3').onclick = () => propose(3);
   $('ai5').onclick = () => propose(5);
   $('aiStop').onclick = () => request?.abort();
