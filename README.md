@@ -9,18 +9,20 @@ Application mobile de remise en forme à la maison : 20 exercices guidés sans m
 - **Repas** : recettes par budget, quantités calculées selon le nombre de personnes, liste de courses, idées générées par IA.
 - **Coach IA** : réponses selon le profil et les dernières séances.
 - **Suivi** : courbe de poids, étapes intermédiaires, historique.
+- **Compte facultatif** : inscription, connexion, suivi retrouvé sur tous ses appareils, suppression du compte.
 
 ## Technique
 
-- HTML, CSS et JavaScript natifs, en modules ES, sans framework ni dépendance.
+- HTML, CSS et JavaScript natifs, en modules ES, sans framework. Seule bibliothèque : `supabase-js`, incluse dans `public/vendor/`.
 - Deux fonctions serveur Vercel (`api/`) qui appellent l'API Groq. La clé reste sur le serveur.
-- Données personnelles enregistrées dans le `localStorage` du navigateur. Seules les demandes à l'IA quittent l'appareil.
+- Données écrites d'abord dans le `localStorage`. Avec un compte, elles sont aussi envoyées à Supabase (authentification et PostgreSQL, à Paris). Une modification faite hors ligne est renvoyée au retour du réseau.
 
 ```
 public/          l'interface
   js/data/       exercices, séances et recettes
   js/            un module par partie de l'appli
 api/             routes /api/repas et /api/coach
+supabase/        table, règles d'accès et leur test
 lib/ia.js        contrôles de sécurité et appel à Groq
 scripts/dev.js   serveur local
 tests/           tests de l'API
@@ -46,6 +48,7 @@ Chaque push sur `main` déploie le site sur Vercel. La variable `GROQ_API_KEY` s
 
 - Les consignes données à l'IA sont écrites côté serveur, et les réponses sont vérifiées avant affichage.
 - Les appels venant d'un autre site sont refusés, la taille et le nombre de demandes sont limités.
+- Row Level Security : chaque compte n'accède qu'à ses propres lignes. La clé Supabase présente dans `public/js/config.js` est publique par conception.
 - Une politique CSP bloque les scripts extérieurs.
 
 Fitmum ne remplace pas un avis médical.
