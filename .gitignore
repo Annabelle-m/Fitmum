@@ -1,0 +1,8 @@
+# Clés et secrets : ne jamais les envoyer sur GitHub
+.env
+.env.*
+!.env.example
+
+node_modules/
+.vercel/
+.DS_Store
