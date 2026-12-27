@@ -10,6 +10,7 @@ const TYPES = {
   '.css': 'text/css',
   '.js': 'text/javascript',
   '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
 };
 const routes = {
   '/api/repas': (await import('../api/repas.js')).POST,
