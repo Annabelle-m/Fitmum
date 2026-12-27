@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fitmum</title>
+    <meta
+      name="description"
+      content="Remise en forme à la maison : 20 exercices guidés sans matériel, séances de 10 à 25 min, idées repas selon le budget, coach IA et suivi des progrès."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Rubik:wght@600;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <main id="main">
+      <section id="t-jour">
+        <div id="hero">
+          <div id="hFig" class="stage" role="img" aria-label="Coach qui montre un exercice"></div>
+          <div class="tx">
+            <p id="hKind"></p>
+            <h1 id="hName"></h1>
+            <p id="hWhy"></p>
+          </div>
+          <div class="chips" id="durs" role="group" aria-label="Durée de la séance" style="margin-top: 12px"></div>
+          <button class="go" id="start">Commencer</button>
+          <button class="txt" id="other" style="color: #ffc9d8">Changer de séance</button>
+        </div>
+        <div id="welcome" class="note">
+          <h3>Avant ta première séance</h3>
+          <p style="margin: 6px 0 10px">
+            Règle ton niveau et les zones à ménager : les exercices s'adaptent. Parles-en aussi à ton médecin avant de
+            commencer, surtout si tu as beaucoup de poids à perdre ou en cas d'essoufflement, de tension, de diabète, de
+            traitement ou de grossesse.
+          </p>
+          <button class="dark" id="toSet">Régler mon profil</button>
+        </div>
+        <h2>Ma semaine</h2>
+        <div id="week"></div>
+        <p id="wkTxt" style="margin-top: 14px; font-weight: 600"></p>
+        <div class="bar"><b id="wkBar"></b></div>
+        <p class="sub">
+          Repère de la Haute Autorité de santé : au moins 2 h 30 d'activité modérée par semaine. C'est un cap à
+          atteindre petit à petit, et la marche compte.
+        </p>
+        <div class="row" style="margin-top: 12px">
+          <button data-walk="10">+ 10 min de marche</button><button data-walk="20">+ 20 min</button
+          ><button class="txt" id="undoWalk" hidden>Annuler</button>
+        </div>
+        <h2>Le conseil du jour</h2>
+        <p id="tip"></p>
+      </section>
+
+      <section id="t-exos" class="top" hidden>
+        <h1>Exercices</h1>
+        <p class="sub" style="margin-top: 6px">
+          Sans saut et sans matériel : un mur, une chaise stable, un tapis ou une serviette.
+        </p>
+        <div class="chips" id="exF" style="margin-top: 14px"></div>
+        <div class="exs" id="exL"></div>
+      </section>
+
+      <section id="t-repas" class="top" hidden>
+        <h1>Repas</h1>
+        <div
+          id="plate"
+          role="img"
+          aria-label="Assiette repère : moitié légumes, un quart protéines, un quart féculents"
+        >
+          <span style="width: 50%; background: #2f7d4f; color: #fff">½ légumes</span
+          ><span style="width: 25%; background: var(--rasp); color: #fff">¼ protéines</span
+          ><span style="width: 25%; background: var(--sun); color: var(--plum)">¼ féculents</span>
+        </div>
+        <label id="lb">Budget par personne et par repas</label>
+        <div class="chips" id="buds" role="group" aria-labelledby="lb"></div>
+        <label id="lm">Moment</label>
+        <div class="chips" id="moms" role="group" aria-labelledby="lm"></div>
+        <div class="two">
+          <div>
+            <label for="pers">Personnes</label
+            ><select id="pers">
+              <option>1</option>
+              <option selected>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+            </select>
+          </div>
+          <div>
+            <label for="tps">Temps de cuisine</label
+            ><select id="tps">
+              <option value="15">15 min</option>
+              <option value="30" selected>30 min</option>
+              <option value="45">45 min</option>
+            </select>
+          </div>
+        </div>
+        <label for="avoid">Allergies et aliments à éviter</label
+        ><input id="avoid" placeholder="ex. arachide, porc" autocomplete="off" />
+        <div id="aiBox">
+          <label for="fridge">Ce que j'ai déjà (facultatif)</label
+          ><input id="fridge" placeholder="ex. courgettes, œufs, riz" autocomplete="off" />
+          <div class="row" style="margin-top: 14px">
+            <button class="go" id="ai3">Proposer 3 repas avec l'IA</button
+            ><button id="ai5">5 dîners pour la semaine</button><button class="txt" id="aiStop" hidden>Arrêter</button>
+          </div>
+          <p id="aiMsg" class="sub" role="status" style="margin-top: 8px"></p>
+        </div>
+        <div id="aiOut"></div>
+        <h2 id="favH" hidden>Mes repas gardés</h2>
+        <div id="favs"></div>
+        <h2>Idées toutes prêtes</h2>
+        <p class="sub">
+          Prix approximatifs, à ajuster selon ton magasin. Ces recettes ne tiennent pas compte de tes allergies :
+          vérifie les ingrédients.
+        </p>
+        <div id="recs"></div>
+        <h2>Ma liste de courses</h2>
+        <ul id="shop"></ul>
+        <div class="row" style="margin-top: 12px">
+          <input id="shopIn" placeholder="Ajouter un article" aria-label="Ajouter un article" style="flex: 1" /><button
+            id="shopAdd"
+          >
+            Ajouter</button
+          ><button class="txt" id="shopClr">Retirer les articles cochés</button>
+        </div>
+      </section>
+
+      <section id="t-coach" class="top" hidden>
+        <h1>Coach</h1>
+        <p class="sub" style="margin-top: 6px">
+          Un coach IA qui connaît ton profil et tes séances. Il ne remplace pas un médecin ni un diététicien. Ton
+          message, ton profil et tes dernières séances sont envoyés à Groq pour préparer la réponse.
+        </p>
+        <div id="chat" aria-live="polite">
+          <p class="c">
+            Bonjour ! On vise des habitudes que tu pourras garder, pas un régime éclair. Dis-moi où tu en es aujourd'hui
+            : fatigue, douleur, manque de temps, petit creux du soir…
+          </p>
+        </div>
+        <div class="chips" id="asks" style="margin-top: 14px"></div>
+        <label for="q">Ta question</label><textarea id="q" rows="2"></textarea>
+        <div class="row" style="margin-top: 10px">
+          <button class="go" id="send">Envoyer</button><button class="txt" id="cStop" hidden>Arrêter</button>
+        </div>
+      </section>
+
+      <section id="t-suivi" class="top" hidden>
+        <h1>Suivi</h1>
+        <div class="nums" id="nums"></div>
+        <h2>Mon poids</h2>
+        <p id="mile"></p>
+        <svg id="wChart" role="img" aria-label="Courbe de poids"></svg>
+        <div class="row" style="margin-top: 10px">
+          <input
+            id="kg"
+            inputmode="decimal"
+            placeholder="Poids en kg"
+            aria-label="Poids en kg"
+            style="flex: 1"
+          /><button class="go" id="kgAdd">Noter</button>
+        </div>
+        <p id="kgMsg" class="sub" role="status"></p>
+        <p class="sub" style="margin-top: 8px">
+          Une pesée par semaine suffit : le poids bouge tous les jours avec l'eau, le sel et le cycle.
+        </p>
+        <h2>Historique</h2>
+        <ul id="hist"></ul>
+        <h2 id="setH">Mon profil</h2>
+        <label id="lv">Niveau</label>
+        <div class="chips" id="lvls" role="group" aria-labelledby="lv"></div>
+        <label id="ln">Séances par semaine</label>
+        <div class="chips" id="ns" role="group" aria-labelledby="ln"></div>
+        <label id="lz">Zones à ménager</label>
+        <div class="chips" id="zones" role="group" aria-labelledby="lz"></div>
+        <div class="two">
+          <div><label for="w0">Poids de départ (kg)</label><input id="w0" inputmode="decimal" /></div>
+          <div><label for="cm">Taille (cm)</label><input id="cm" inputmode="numeric" /></div>
+        </div>
+        <label for="loss">Objectif à long terme : kilos à perdre</label><input id="loss" inputmode="decimal" />
+        <div class="row" style="margin-top: 14px">
+          <button class="go" id="saveSet">Enregistrer</button><span id="setMsg" class="sub" role="status"></span>
+        </div>
+        <p class="note" style="margin-top: 24px">
+          Tes données restent dans ce navigateur. Seules les demandes à l'IA (repas et coach) sont envoyées à Groq, avec
+          les infos utiles à la réponse.
+        </p>
+      </section>
+    </main>
+
+    <nav id="nav" aria-label="Navigation"></nav>
+
+    <div id="play" hidden role="dialog" aria-modal="true" aria-label="Séance en cours">
+      <div class="row" style="justify-content: space-between">
+        <span id="pStep" style="font-weight: 600; flex: 1; line-height: 1.25"></span
+        ><span
+          ><button id="pSnd" style="padding: 8px 12px">Son : oui</button>
+          <button id="pQuit" style="padding: 8px 12px">Quitter</button></span
+        >
+      </div>
+      <div class="bar"><b id="pBar"></b></div>
+      <div id="pFig" class="stage" aria-hidden="true"></div>
+      <h1 id="pName" style="text-align: center"></h1>
+      <p id="pTip" style="text-align: center; min-height: 3em; margin-top: 6px"></p>
+      <div id="pClock" role="timer"></div>
+      <p id="pNext" style="text-align: center; margin: 6px 0 12px"></p>
+      <div class="row" id="pBtns" style="flex-wrap: nowrap">
+        <button id="pPrev" style="flex: 1">Précédent</button
+        ><button id="pPause" class="go" style="flex: 1.4">Pause</button
+        ><button id="pSkip" style="flex: 1">Suivant</button>
+      </div>
+      <div id="pEnd" hidden>
+        <div class="row" style="flex-wrap: nowrap">
+          <button data-rate="Facile" style="flex: 1">Facile</button
+          ><button data-rate="Bien" style="flex: 1">Bien dosé</button
+          ><button data-rate="Dur" style="flex: 1">Trop dur</button>
+        </div>
+      </div>
+    </div>
+    <dialog id="dlg" aria-label="Détail">
+      <div id="dFig" class="stage" aria-hidden="true"></div>
+      <div id="dlgIn"></div>
+    </dialog>
+  </body>
+</html>
